@@ -1,0 +1,901 @@
+<!-- Сайт розроблено студентом Савчук Божена, ФЕМП 4-14 -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bloom & Gift — Квіти та Подарунки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --rose:       #c8566b;
+  --rose-light: #f3d8de;
+  --rose-dark:  #8f2d41;
+  --cream:      #fdf6f0;
+  --warm:       #f7ece3;
+  --charcoal:   #2c2020;
+  --muted:      #7a6060;
+  --radius:     16px;
+  --font-d: 'Playfair Display', Georgia, serif;
+  --font-b: 'Jost', sans-serif;
+  --shadow: 0 4px 24px rgba(140,60,80,.12);
+  --shadow-lg: 0 12px 40px rgba(140,60,80,.18);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-b); background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+/* HEADER */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,246,240,.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rose-light);
+  box-shadow: 0 2px 12px rgba(200,86,107,.08);
+}
+.header-inner {
+  max-width: 1160px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px; gap: 12px;
+}
+.logo { font-family: var(--font-d); font-size: 1.5rem; font-weight: 700; color: var(--rose-dark); cursor: pointer; }
+.nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.nav-btn {
+  font-family: var(--font-b); font-size: .85rem; font-weight: 500;
+  color: var(--muted); background: none; border: none; cursor: pointer;
+  padding: 6px 12px; border-radius: 20px; transition: all .2s;
+}
+.nav-btn:hover, .nav-btn.active { color: var(--rose-dark); background: var(--rose-light); }
+.cart-btn {
+  background: var(--rose); color: #fff; border: none; cursor: pointer;
+  padding: 8px 18px; border-radius: 24px; font-family: var(--font-b);
+  font-size: .85rem; font-weight: 500; display: inline-flex; align-items: center;
+  gap: 6px; transition: background .2s, transform .15s;
+}
+.cart-btn:hover { background: var(--rose-dark); transform: translateY(-1px); }
+.cart-badge {
+  background: #fff; color: var(--rose-dark); border-radius: 50%;
+  width: 20px; height: 20px; display: inline-flex; align-items: center;
+  justify-content: center; font-size: .72rem; font-weight: 700;
+}
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* HERO */
+.hero {
+  position: relative; overflow: hidden; min-height: 85vh;
+  display: flex; align-items: center; padding: 80px 24px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, #f3c6cf 0%, #fdf0f3 45%, #fdf6f0 100%);
+}
+.hero-content { position: relative; z-index: 2; max-width: 560px; margin-left: max(24px, calc((100vw - 1160px)/2)); }
+.hero-sub { font-size: .78rem; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--rose); margin-bottom: 14px; }
+.hero-title { font-family: var(--font-d); font-size: clamp(2.8rem, 5.5vw, 5rem); line-height: 1.1; margin-bottom: 18px; }
+.hero-title em { color: var(--rose); font-style: italic; }
+.hero-desc { font-size: 1.05rem; color: var(--muted); margin-bottom: 34px; max-width: 420px; }
+.hero-deco { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); width: 320px; height: 320px; z-index: 1; }
+@media(max-width:860px){ .hero-deco { display: none; } }
+.fc {
+  position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.75); backdrop-filter: blur(8px);
+  border: 2px solid rgba(200,86,107,.15); animation: float 5s ease-in-out infinite;
+}
+.fc1 { width:120px; height:120px; top:0;   left:50%; font-size:2.5rem; animation-delay:0s; }
+.fc2 { width:90px;  height:90px;  top:55%; left:0;   font-size:2rem;   animation-delay:1.2s; }
+.fc3 { width:100px; height:100px; bottom:0; right:0; font-size:2.2rem; animation-delay:2.4s; }
+.fc4 { width:78px;  height:78px;  top:28%; right:4%; font-size:1.7rem; animation-delay:.8s; }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+
+/* BUTTONS */
+.btn { display:inline-block; font-family:var(--font-b); font-size:.92rem; font-weight:500; cursor:pointer; border:none; border-radius:50px; padding:13px 30px; transition:all .2s; text-decoration:none; }
+.btn-rose    { background:var(--rose); color:#fff; box-shadow:0 4px 16px rgba(200,86,107,.35); }
+.btn-rose:hover  { background:var(--rose-dark); transform:translateY(-2px); }
+.btn-outline { background:none; border:2px solid var(--rose); color:var(--rose); }
+.btn-outline:hover { background:var(--rose); color:#fff; }
+.btn-white   { background:#fff; color:var(--rose-dark); }
+.btn-white:hover { background:var(--cream); transform:translateY(-2px); }
+.btn-full    { width:100%; text-align:center; display:block; }
+
+/* FEATURES */
+.features { padding:56px 0; background:#fff; }
+.feat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+@media(max-width:860px){ .feat-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:500px){ .feat-grid { grid-template-columns:1fr; } }
+.feat-card { text-align:center; padding:28px 16px; border-radius:var(--radius); background:var(--cream); border:1px solid var(--rose-light); transition:transform .2s, box-shadow .2s; }
+.feat-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+.feat-icon { font-size:1.9rem; display:block; margin-bottom:10px; }
+.feat-card h3 { font-family:var(--font-d); font-size:1rem; margin-bottom:6px; }
+.feat-card p  { font-size:.83rem; color:var(--muted); }
+
+/* SECTION */
+.sec-title { font-family:var(--font-d); font-size:2.1rem; text-align:center; margin-bottom:8px; }
+.sec-sub   { text-align:center; color:var(--muted); margin-bottom:44px; }
+
+/* POPULAR */
+.popular { padding:72px 0; }
+.pop-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-bottom:36px; }
+@media(max-width:900px){ .pop-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:520px){ .pop-grid { grid-template-columns:1fr; } }
+
+/* PRODUCT CARD */
+.p-card { background:#fff; border:1px solid var(--rose-light); border-radius:var(--radius); padding:22px 18px 18px; position:relative; display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s; }
+.p-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+.p-card-emoji { font-size:2.8rem; text-align:center; margin-bottom:10px; }
+.p-card-badge { position:absolute; top:14px; right:14px; background:var(--rose-light); color:var(--rose-dark); font-size:.66rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; padding:3px 9px; border-radius:20px; }
+.p-card-name  { font-family:var(--font-d); font-size:1.05rem; margin-bottom:6px; }
+.p-card-desc  { font-size:.83rem; color:var(--muted); flex:1; margin-bottom:14px; }
+.p-card-foot  { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.p-card-price { font-size:1.1rem; font-weight:700; color:var(--rose-dark); }
+.btn-add { background:var(--rose); color:#fff; border:none; cursor:pointer; padding:7px 14px; border-radius:22px; font-family:var(--font-b); font-size:.8rem; font-weight:500; transition:background .2s, transform .15s; }
+.btn-add:hover { background:var(--rose-dark); transform:scale(1.05); }
+
+/* BANNER */
+.banner { background:linear-gradient(135deg, var(--rose-dark) 0%, var(--rose) 100%); padding:72px 24px; text-align:center; }
+.banner h2 { font-family:var(--font-d); font-size:2.3rem; color:#fff; margin-bottom:14px; }
+.banner p  { color:rgba(255,255,255,.85); font-size:1rem; margin-bottom:28px; }
+
+/* PAGE HERO */
+.pg-hero { background:linear-gradient(to bottom, var(--warm), var(--cream)); text-align:center; padding:64px 24px 48px; }
+.pg-hero h1 { font-family:var(--font-d); font-size:2.6rem; margin-bottom:10px; }
+.pg-hero p  { color:var(--muted); font-size:1.05rem; }
+
+/* CATALOG */
+.catalog-sec { padding:48px 0 80px; }
+.filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+.f-btn { background:#fff; border:2px solid var(--rose-light); color:var(--muted); cursor:pointer; padding:7px 18px; border-radius:22px; font-family:var(--font-b); font-size:.85rem; font-weight:500; transition:all .2s; }
+.f-btn:hover, .f-btn.active { background:var(--rose); border-color:var(--rose); color:#fff; }
+.prod-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px,1fr)); gap:22px; margin-bottom:36px; }
+
+/* SUMMARY */
+.summary-bar { position:sticky; bottom:20px; background:#fff; border:2px solid var(--rose); border-radius:var(--radius); padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; box-shadow:var(--shadow-lg); }
+@media(max-width:580px){ .summary-bar { flex-direction:column; text-align:center; } }
+.sum-info { display:flex; gap:22px; flex-wrap:wrap; font-size:.92rem; }
+.sum-info strong { color:var(--rose-dark); font-size:1rem; }
+
+/* DELIVERY */
+.deliv-sec { padding:64px 0; }
+.deliv-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+@media(max-width:780px){ .deliv-grid { grid-template-columns:1fr; } }
+.deliv-list { list-style:none; }
+.deliv-list li { display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--rose-light); font-size:.93rem; }
+.deliv-table { width:100%; border-collapse:collapse; margin-top:16px; }
+.deliv-table th { background:var(--rose); color:#fff; padding:10px 14px; text-align:left; font-weight:500; font-size:.9rem; }
+.deliv-table td { padding:10px 14px; border-bottom:1px solid var(--rose-light); font-size:.88rem; }
+.deliv-table tr:hover td { background:var(--cream); }
+
+/* ABOUT */
+.about-sec { padding:64px 0; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; margin-bottom:64px; }
+@media(max-width:780px){ .about-grid { grid-template-columns:1fr; gap:32px; } }
+.about-text h2 { font-family:var(--font-d); font-size:1.9rem; margin-bottom:18px; }
+.about-text em { color:var(--rose); font-style:italic; }
+.about-text p  { color:var(--muted); margin-bottom:14px; }
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.stat-card { background:var(--cream); border:1px solid var(--rose-light); border-radius:var(--radius); padding:22px; text-align:center; }
+.stat-num  { display:block; font-family:var(--font-d); font-size:2.2rem; color:var(--rose); font-weight:700; }
+.stat-lbl  { font-size:.82rem; color:var(--muted); }
+.team-sec  { text-align:center; }
+.team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:36px; }
+@media(max-width:580px){ .team-grid { grid-template-columns:1fr; } }
+.team-card { background:#fff; border:1px solid var(--rose-light); border-radius:var(--radius); padding:28px 18px; transition:box-shadow .2s; }
+.team-card:hover { box-shadow:var(--shadow); }
+.t-avatar  { font-size:2.8rem; margin-bottom:14px; }
+.team-card h3 { font-family:var(--font-d); margin-bottom:4px; }
+.team-card p  { color:var(--muted); font-size:.85rem; }
+
+/* FAQ */
+.faq-sec  { padding:64px 0; }
+.faq-wrap { max-width:780px; margin:0 auto; }
+.faq-item { border-bottom:1px solid var(--rose-light); }
+.faq-q { width:100%; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:18px 0; font-family:var(--font-b); font-size:1rem; font-weight:500; color:var(--charcoal); text-align:left; transition:color .2s; }
+.faq-q:hover { color:var(--rose); }
+.faq-arrow { font-size:1rem; transition:transform .3s; flex-shrink:0; }
+.faq-item.open .faq-arrow { transform:rotate(180deg); }
+.faq-a { max-height:0; overflow:hidden; transition:max-height .35s ease, padding .35s; }
+.faq-item.open .faq-a { max-height:200px; padding-bottom:16px; }
+.faq-a p { color:var(--muted); font-size:.92rem; }
+
+/* CONTACT */
+.contact-sec  { padding:64px 0; }
+.contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:56px; }
+@media(max-width:780px){ .contact-grid { grid-template-columns:1fr; } }
+.contact-info h2, .form-wrap h2 { font-family:var(--font-d); font-size:1.75rem; margin-bottom:24px; }
+.info-row { display:flex; gap:14px; margin-bottom:22px; align-items:flex-start; }
+.info-ico { font-size:1.4rem; margin-top:2px; }
+.info-row strong { display:block; font-weight:600; }
+.info-row p { color:var(--muted); }
+.fg { margin-bottom:18px; }
+.fg label { display:block; font-weight:500; margin-bottom:5px; font-size:.87rem; }
+.fg input, .fg textarea, .fg select { width:100%; border:2px solid var(--rose-light); border-radius:12px; padding:11px 14px; font-family:var(--font-b); font-size:.92rem; background:var(--cream); outline:none; transition:border-color .2s; }
+.fg input:focus, .fg textarea:focus, .fg select:focus { border-color:var(--rose); background:#fff; }
+.form-ok { margin-top:14px; padding:12px 18px; background:#e8f5e9; color:#2e7d32; border-radius:12px; font-weight:500; border:1px solid #a5d6a7; }
+.hidden { display:none !important; }
+
+/* CART MODAL */
+.cart-overlay { position:fixed; inset:0; background:rgba(44,32,32,.45); z-index:200; opacity:0; pointer-events:none; transition:opacity .3s; }
+.cart-overlay.open { opacity:1; pointer-events:all; }
+.cart-modal { position:fixed; right:0; top:0; bottom:0; width:min(420px,100vw); background:#fff; z-index:201; transform:translateX(100%); transition:transform .35s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; box-shadow:-8px 0 40px rgba(44,32,32,.18); }
+.cart-modal.open { transform:translateX(0); }
+.cart-hdr { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--rose-light); }
+.cart-hdr h2 { font-family:var(--font-d); font-size:1.35rem; }
+.cart-close { background:none; border:none; cursor:pointer; font-size:1.1rem; color:var(--muted); width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+.cart-close:hover { background:var(--rose-light); }
+.cart-body { flex:1; overflow-y:auto; padding:14px 22px; }
+.cart-empty { text-align:center; color:var(--muted); padding:36px 0; }
+.cart-item { display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--rose-light); }
+.ci-e { font-size:1.7rem; }
+.ci-i { flex:1; }
+.ci-i strong { display:block; font-size:.9rem; }
+.ci-i span   { font-size:.78rem; color:var(--muted); }
+.ci-ctrl { display:flex; align-items:center; gap:7px; }
+.ci-ctrl button { background:var(--rose-light); border:none; cursor:pointer; width:24px; height:24px; border-radius:50%; font-size:.95rem; color:var(--rose-dark); font-weight:700; transition:background .2s; }
+.ci-ctrl button:hover { background:var(--rose); color:#fff; }
+.ci-ctrl span { width:18px; text-align:center; font-weight:600; font-size:.9rem; }
+.ci-rm { background:none; border:none; cursor:pointer; color:#ccc; font-size:.85rem; transition:color .2s; }
+.ci-rm:hover { color:var(--rose); }
+.cart-ftr { padding:18px 22px; border-top:1px solid var(--rose-light); }
+.cart-total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:1.05rem; }
+.cart-total-row strong { color:var(--rose-dark); font-size:1.25rem; }
+
+/* FOOTER */
+.site-footer { background:var(--charcoal); color:rgba(255,255,255,.8); padding-top:52px; margin-top:0; }
+.footer-inner { max-width:1160px; margin:0 auto; padding:0 24px 36px; display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:36px; }
+@media(max-width:860px){ .footer-inner { grid-template-columns:1fr 1fr; } }
+@media(max-width:500px){ .footer-inner { grid-template-columns:1fr; } }
+.f-brand .logo-f { font-family:var(--font-d); font-size:1.25rem; font-weight:700; color:#fff; }
+.f-brand p { color:rgba(255,255,255,.5); font-size:.83rem; margin-top:8px; }
+.f-col h4 { color:rgba(255,255,255,.9); font-size:.78rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:14px; }
+.f-col a, .f-col p { display:block; color:rgba(255,255,255,.55); text-decoration:none; font-size:.84rem; margin-bottom:8px; cursor:pointer; transition:color .2s; border:none; background:none; font-family:var(--font-b); }
+.f-col a:hover { color:var(--rose-light); }
+.f-author strong { color:var(--rose-light); }
+.footer-copy { border-top:1px solid rgba(255,255,255,.1); text-align:center; padding:16px 24px; font-size:.75rem; color:rgba(255,255,255,.35); }
+
+/* GIFTS PAGE */
+.gifts-sec { padding: 48px 0 80px; }
+.gift-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px; margin-bottom: 56px; }
+.gift-cat-card { background: #fff; border: 1px solid var(--rose-light); border-radius: var(--radius); overflow: hidden; transition: transform .2s, box-shadow .2s; cursor: pointer; }
+.gift-cat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.gift-cat-top { padding: 28px 24px 16px; text-align: center; }
+.gift-cat-icon { font-size: 3.2rem; display: block; margin-bottom: 10px; }
+.gift-cat-card h3 { font-family: var(--font-d); font-size: 1.15rem; margin-bottom: 6px; }
+.gift-cat-card p  { font-size: .83rem; color: var(--muted); }
+.gift-cat-bottom { background: var(--rose-light); padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; font-size: .82rem; }
+.gift-cat-bottom span { color: var(--rose-dark); font-weight: 600; }
+.gift-cat-bottom em  { color: var(--muted); font-style: normal; }
+
+.gift-detail { display: none; }
+.gift-detail.active { display: block; animation: fadeIn .3s ease; }
+.gift-detail-hero { background: linear-gradient(135deg, var(--rose-dark), var(--rose)); padding: 40px 24px; color: #fff; display: flex; align-items: center; gap: 20px; }
+.gift-detail-hero .big-icon { font-size: 4rem; }
+.gift-detail-hero h2 { font-family: var(--font-d); font-size: 2rem; margin-bottom: 6px; }
+.gift-detail-hero p  { opacity: .85; font-size: .95rem; }
+.back-btn { background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4); color: #fff; cursor: pointer; padding: 7px 16px; border-radius: 20px; font-family: var(--font-b); font-size: .82rem; margin-bottom: 16px; display: inline-block; transition: background .2s; }
+.back-btn:hover { background: rgba(255,255,255,.35); }
+
+/* TOAST */
+#toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(70px); background:var(--charcoal); color:#fff; padding:10px 22px; border-radius:40px; font-size:.85rem; z-index:999; opacity:0; transition:all .3s; white-space:nowrap; box-shadow:0 4px 20px rgba(0,0,0,.3); pointer-events:none; }
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <span class="logo" onclick="goTo('home')">🌸 Bloom & Gift</span>
+    <nav class="nav">
+      <button class="nav-btn active" onclick="goTo('home')">Головна</button>
+      <button class="nav-btn"        onclick="goTo('catalog')">Каталог</button>
+      <button class="nav-btn"        onclick="goTo('gifts')">Подарунки</button>
+      <button class="nav-btn"        onclick="goTo('delivery')">Доставка</button>
+      <button class="nav-btn"        onclick="goTo('about')">Про нас</button>
+      <button class="nav-btn"        onclick="goTo('faq')">FAQ</button>
+      <button class="nav-btn"        onclick="goTo('contact')">Контакти</button>
+      <button class="cart-btn"       onclick="openCart()">🛒 Кошик <span class="cart-badge" id="badge">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- КОШИК -->
+<div class="cart-overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-modal" id="cartModal">
+  <div class="cart-hdr">
+    <h2>🛒 Кошик (<span id="cartCount">0</span>)</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"><p class="cart-empty">Кошик порожній 🌿</p></div>
+  <div class="cart-ftr">
+    <div class="cart-total-row"><span>Разом:</span><strong id="cartTotal">0 грн</strong></div>
+    <button class="btn btn-rose btn-full" onclick="checkout()">Оформити замовлення</button>
+  </div>
+</div>
+
+<!-- ══ СТОРІНКА 1: ГОЛОВНА ══ -->
+<div class="page active" id="home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-sub">Квіти та подарунки з душею</p>
+      <h1 class="hero-title">Подаруй <em>справжні</em><br>емоції</h1>
+      <p class="hero-desc">Авторські букети, подарункові набори та флористичні композиції — для кожного свята і без приводу.</p>
+      <button class="btn btn-rose" onclick="goTo('catalog')">Переглянути каталог</button>
+    </div>
+    <div class="hero-deco">
+      <div class="fc fc1">🌷</div>
+      <div class="fc fc2">🌸</div>
+      <div class="fc fc3">🌺</div>
+      <div class="fc fc4">🌼</div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="container">
+      <div class="feat-grid">
+        <div class="feat-card"><span class="feat-icon">🚚</span><h3>Доставка по місту</h3><p>Доставляємо букети свіжими протягом 2 годин</p></div>
+        <div class="feat-card"><span class="feat-icon">✂️</span><h3>Авторські композиції</h3><p>Кожен букет — витвір мистецтва наших флористів</p></div>
+        <div class="feat-card"><span class="feat-icon">🎁</span><h3>Подарункова упаковка</h3><p>Красиве паковання входить до вартості</p></div>
+        <div class="feat-card"><span class="feat-icon">💳</span><h3>Зручна оплата</h3><p>Готівка, картка або онлайн — як вам зручно</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="popular">
+    <div class="container">
+      <h2 class="sec-title">Популярні товари</h2>
+      <p class="sec-sub">Найчастіше обирають наші клієнти</p>
+      <div class="pop-grid" id="popularGrid"></div>
+      <div style="text-align:center"><button class="btn btn-outline" onclick="goTo('catalog')">Весь каталог →</button></div>
+    </div>
+  </section>
+  <section class="banner">
+    <div style="max-width:580px;margin:0 auto">
+      <h2>Створи букет мрії 🌹</h2>
+      <p>Наші флористи допоможуть підібрати ідеальну квіткову композицію для будь-якого приводу</p>
+      <button class="btn btn-white" onclick="goTo('contact')">Зв'язатись з нами</button>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand"><span class="logo-f">🌸 Bloom & Gift</span><p>Найкращі квіти та подарунки у вашому місті. З любов'ю до кожного клієнта.</p></div>
+      <div class="f-col"><h4>Навігація</h4><a onclick="goTo('home')">Головна</a><a onclick="goTo('catalog')">Каталог</a><a onclick="goTo('delivery')">Доставка</a><a onclick="goTo('about')">Про нас</a><a onclick="goTo('faq')">FAQ</a><a onclick="goTo('contact')">Контакти</a></div>
+      <div class="f-col"><h4>Контакти</h4><p>📞 +38 (067) 123-45-67</p><p>✉️ hello@bloomgift.ua</p><p>📍 вул. Квіткова, 12, Київ</p><p>🕐 Пн–Нд: 9:00–21:00</p></div>
+      <div class="f-col"><h4>Автор проєкту</h4><p>Виконавець: <strong style="color:var(--rose-light)">Савчук Божена</strong></p><p>Група: <strong style="color:var(--rose-light)">ФЕМП 4-14</strong></p><p>Білет: <strong style="color:var(--rose-light)">№ 10</strong></p></div>
+    </div>
+    <div class="footer-copy">© 2025 Bloom & Gift — Савчук Божена, ФЕМП 4-14 | Білет №10</div>
+  </footer>
+</div>
+
+<!-- ══ СТОРІНКА 2: КАТАЛОГ ══ -->
+<div class="page" id="catalog">
+  <section class="pg-hero"><h1>Каталог товарів</h1><p>Оберіть подарунок — натисніть «Обрати», щоб додати до кошика</p></section>
+  <section class="catalog-sec">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="f-btn active" onclick="filter('all',this)">🌿 Усі товари</button>
+        <button class="f-btn"        onclick="filter('Букети',this)">🌷 Букети</button>
+        <button class="f-btn"        onclick="filter('Подарунки',this)">🎁 Подарунки</button>
+      </div>
+      <div class="prod-grid" id="catalogGrid"></div>
+      <div class="summary-bar">
+        <div class="sum-info">
+          <span>Обрано товарів: <strong id="sumCount">0</strong></span>
+          <span>Підсумкова сума: <strong id="sumTotal">0 грн</strong></span>
+        </div>
+        <button class="btn btn-rose" onclick="openCart()">Переглянути кошик 🛒</button>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand"><span class="logo-f">🌸 Bloom & Gift</span><p>Найкращі квіти та подарунки.</p></div>
+      <div class="f-col"><h4>Навігація</h4><a onclick="goTo('home')">Головна</a><a onclick="goTo('catalog')">Каталог</a><a onclick="goTo('delivery')">Доставка</a><a onclick="goTo('about')">Про нас</a><a onclick="goTo('contact')">Контакти</a></div>
+      <div class="f-col"><h4>Контакти</h4><p>📞 +38 (067) 123-45-67</p><p>✉️ hello@bloomgift.ua</p></div>
+      <div class="f-col"><h4>Автор</h4><p>Виконавець: <strong style="color:var(--rose-light)">Савчук Божена</strong></p><p>Група: <strong style="color:var(--rose-light)">ФЕМП 4-14</strong></p></div>
+    </div>
+    <div class="footer-copy">© 2025 Bloom & Gift — Савчук Божена, ФЕМП 4-14 | Білет №10</div>
+  </footer>
+</div>
+
+<!-- ══ СТОРІНКА 2б: КАТАЛОГ ПОДАРУНКІВ ══ -->
+<div class="page" id="gifts">
+  <section class="pg-hero"><h1>Каталог подарунків 🎁</h1><p>Оберіть ідеальний подарунок для кожного приводу</p></section>
+  <section class="gifts-sec">
+    <div class="container">
+
+      <!-- Огляд категорій -->
+      <div id="giftCatsView">
+        <h2 class="sec-title" style="margin-bottom:8px">Категорії подарунків</h2>
+        <p class="sec-sub">Натисніть на категорію, щоб переглянути товари</p>
+        <div class="gift-cats" id="giftCatsGrid"></div>
+      </div>
+
+      <!-- Деталі категорії -->
+      <div class="gift-detail" id="giftDetailView">
+        <div class="gift-detail-hero" id="giftDetailHero">
+          <div>
+            <button class="back-btn" onclick="backToGiftCats()">← Назад до категорій</button>
+            <h2 id="giftDetailTitle"></h2>
+            <p id="giftDetailDesc"></p>
+          </div>
+        </div>
+        <div style="padding:40px 0">
+          <div class="prod-grid" id="giftDetailGrid"></div>
+          <div class="summary-bar">
+            <div class="sum-info">
+              <span>Обрано товарів: <strong id="sumCount2">0</strong></span>
+              <span>Підсумкова сума: <strong id="sumTotal2">0 грн</strong></span>
+            </div>
+            <button class="btn btn-rose" onclick="openCart()">Переглянути кошик 🛒</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand"><span class="logo-f">🌸 Bloom & Gift</span><p>Найкращі квіти та подарунки.</p></div>
+      <div class="f-col"><h4>Навігація</h4><a onclick="goTo('home')">Головна</a><a onclick="goTo('catalog')">Каталог</a><a onclick="goTo('gifts')">Подарунки</a><a onclick="goTo('delivery')">Доставка</a><a onclick="goTo('about')">Про нас</a><a onclick="goTo('contact')">Контакти</a></div>
+      <div class="f-col"><h4>Контакти</h4><p>📞 +38 (067) 123-45-67</p><p>✉️ hello@bloomgift.ua</p></div>
+      <div class="f-col"><h4>Автор</h4><p>Виконавець: <strong style="color:var(--rose-light)">Савчук Божена</strong></p><p>Група: <strong style="color:var(--rose-light)">ФЕМП 4-14</strong></p></div>
+    </div>
+    <div class="footer-copy">© 2025 Bloom & Gift — Савчук Божена, ФЕМП 4-14 | Білет №10</div>
+  </footer>
+</div>
+
+<!-- ══ СТОРІНКА 3: ДОСТАВКА ══ -->
+<div class="page" id="delivery">
+  <section class="pg-hero"><h1>Доставка та оплата</h1><p>Доставляємо квіти та подарунки по всьому місту</p></section>
+  <section class="deliv-sec">
+    <div class="container">
+      <div class="deliv-grid">
+        <div>
+          <h2 style="font-family:var(--font-d);font-size:1.8rem;margin-bottom:20px">Умови доставки</h2>
+          <ul class="deliv-list">
+            <li><span>🕐</span><span>Час доставки — від 1 до 3 годин після оформлення</span></li>
+            <li><span>📍</span><span>Доставка по всьому місту та найближчих передмістях</span></li>
+            <li><span>🌡️</span><span>Квіти перевозимо в термозбережних пакетах</span></li>
+            <li><span>📞</span><span>Кур'єр зателефонує за 15 хвилин до прибуття</span></li>
+            <li><span>🎁</span><span>Анонімна доставка за бажанням</span></li>
+            <li><span>🌙</span><span>Нічна доставка — за домовленістю</span></li>
+          </ul>
+          <br>
+          <h2 style="font-family:var(--font-d);font-size:1.8rem;margin-bottom:16px">Способи оплати</h2>
+          <ul class="deliv-list">
+            <li><span>💵</span><span>Готівка кур'єру або у магазині</span></li>
+            <li><span>💳</span><span>Банківська картка (Visa / Mastercard)</span></li>
+            <li><span>📱</span><span>Apple Pay / Google Pay</span></li>
+            <li><span>🏦</span><span>Банківський переказ для юридичних осіб</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2 style="font-family:var(--font-d);font-size:1.8rem;margin-bottom:16px">Тарифи доставки</h2>
+          <table class="deliv-table">
+            <thead><tr><th>Зона</th><th>Час</th><th>Вартість</th></tr></thead>
+            <tbody>
+              <tr><td>Центр міста</td><td>1–2 год</td><td>80 грн</td></tr>
+              <tr><td>Райони міста</td><td>2–3 год</td><td>120 грн</td></tr>
+              <tr><td>Передмістя</td><td>3–4 год</td><td>180 грн</td></tr>
+              <tr><td>Термінова (1 год)</td><td>до 1 год</td><td>200 грн</td></tr>
+              <tr><td>Самовивіз</td><td>—</td><td>Безкоштовно</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand"><span class="logo-f">🌸 Bloom & Gift</span><p>Найкращі квіти та подарунки.</p></div>
+      <div class="f-col"><h4>Навігація</h4><a onclick="goTo('home')">Головна</a><a onclick="goTo('catalog')">Каталог</a><a onclick="goTo('delivery')">Доставка</a><a onclick="goTo('about')">Про нас</a><a onclick="goTo('contact')">Контакти</a></div>
+      <div class="f-col"><h4>Контакти</h4><p>📞 +38 (067) 123-45-67</p><p>✉️ hello@bloomgift.ua</p></div>
+      <div class="f-col"><h4>Автор</h4><p>Виконавець: <strong style="color:var(--rose-light)">Савчук Божена</strong></p><p>Група: <strong style="color:var(--rose-light)">ФЕМП 4-14</strong></p></div>
+    </div>
+    <div class="footer-copy">© 2025 Bloom & Gift — Савчук Божена, ФЕМП 4-14 | Білет №10</div>
+  </footer>
+</div>
+
+<!-- ══ СТОРІНКА 4: ПРО НАС ══ -->
+<div class="page" id="about">
+  <section class="pg-hero"><h1>Про нас</h1><p>Наша історія починається з любові до квітів</p></section>
+  <section class="about-sec">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Bloom & Gift — це <em>більше, ніж квіти</em></h2>
+          <p>Ми — невелика флористична студія, заснована у 2018 році. Кожен день ми створюємо букети та подарункові набори з любов'ю та увагою до деталей.</p>
+          <p>Наші флористи навчалися в кращих школах Києва та Варшави, і привносять у кожну роботу унікальне бачення краси природи.</p>
+          <p>Ми щиро вважаємо, що правильно підібраний букет здатний змінити настрій, висловити почуття та створити незабутні спогади.</p>
+          <br><button class="btn btn-rose" onclick="goTo('catalog')">Перейти до каталогу</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-num">5000+</span><span class="stat-lbl">Щасливих клієнтів</span></div>
+          <div class="stat-card"><span class="stat-num">7</span><span class="stat-lbl">Років досвіду</span></div>
+          <div class="stat-card"><span class="stat-num">200+</span><span class="stat-lbl">Видів квітів</span></div>
+          <div class="stat-card"><span class="stat-num">15</span><span class="stat-lbl">Майстрів-флористів</span></div>
+        </div>
+      </div>
+      <div class="team-sec">
+        <h2 class="sec-title">Наша команда</h2>
+        <p class="sec-sub">Люди, які роблять кожен букет особливим</p>
+        <div class="team-grid">
+          <div class="team-card"><div class="t-avatar">👩‍🎨</div><h3>Анна Коваль</h3><p>Головний флорист</p></div>
+          <div class="team-card"><div class="t-avatar">👩‍💼</div><h3>Марія Дяченко</h3><p>Менеджер з клієнтів</p></div>
+          <div class="team-card"><div class="t-avatar">👨‍🎨</div><h3>Олексій Шевченко</h3><p>Флорист-дизайнер</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand"><span class="logo-f">🌸 Bloom & Gift</span><p>Найкращі квіти та подарунки.</p></div>
+      <div class="f-col"><h4>Навігація</h4><a onclick="goTo('home')">Головна</a><a onclick="goTo('catalog')">Каталог</a><a onclick="goTo('delivery')">Доставка</a><a onclick="goTo('about')">Про нас</a><a onclick="goTo('contact')">Контакти</a></div>
+      <div class="f-col"><h4>Контакти</h4><p>📞 +38 (067) 123-45-67</p><p>✉️ hello@bloomgift.ua</p></div>
+      <div class="f-col"><h4>Автор</h4><p>Виконавець: <strong style="color:var(--rose-light)">Савчук Божена</strong></p><p>Група: <strong style="color:var(--rose-light)">ФЕМП 4-14</strong></p></div>
+    </div>
+    <div class="footer-copy">© 2025 Bloom & Gift — Савчук Божена, ФЕМП 4-14 | Білет №10</div>
+  </footer>
+</div>
+
+<!-- ══ СТОРІНКА 5: FAQ ══ -->
+<div class="page" id="faq">
+  <section class="pg-hero"><h1>Часті запитання</h1><p>Відповіді на найпопулярніші питання наших клієнтів</p></section>
+  <section class="faq-sec">
+    <div class="container faq-wrap">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Як швидко доставляють квіти? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Стандартна доставка — від 1 до 3 годин після оформлення замовлення. Термінова доставка (до 1 години) доступна за додаткову плату.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи можна замовити букет без приводу? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Звісно! Квіти — це завжди гарний привід зробити когось щасливим. Ми з радістю приготуємо букет для будь-якого настрою.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Як довго квіти залишаються свіжими? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Зрізані квіти при правильному догляді стоять від 5 до 14 днів. Ми завжди надаємо пам'ятку по догляду разом із замовленням.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи є анонімна доставка? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Так! При оформленні замовлення вкажіть, що бажаєте анонімну доставку. Ім'я відправника не буде розкрито отримувачу.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Чи можна замовити індивідуальний дизайн? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Звичайно! Зв'яжіться з нами через форму на сторінці «Контакти», і наш флорист обговорить всі деталі.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Які способи оплати доступні? <span class="faq-arrow">▼</span></button><div class="faq-a"><p>Ми приймаємо готівку, банківські картки Visa/Mastercard, Apple Pay, Google Pay та банківські перекази.</p></div></div>
+      <br>
+      <div style="text-align:center"><p style="color:var(--muted);margin-bottom:16px">Не знайшли відповідь?</p><button class="btn btn-rose" onclick="goTo('contact')">Написати нам</button></div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand"><span class="logo-f">🌸 Bloom & Gift</span><p>Найкращі квіти та подарунки.</p></div>
+      <div class="f-col"><h4>Навігація</h4><a onclick="goTo('home')">Головна</a><a onclick="goTo('catalog')">Каталог</a><a onclick="goTo('delivery')">Доставка</a><a onclick="goTo('about')">Про нас</a><a onclick="goTo('faq')">FAQ</a><a onclick="goTo('contact')">Контакти</a></div>
+      <div class="f-col"><h4>Контакти</h4><p>📞 +38 (067) 123-45-67</p><p>✉️ hello@bloomgift.ua</p></div>
+      <div class="f-col"><h4>Автор</h4><p>Виконавець: <strong style="color:var(--rose-light)">Савчук Божена</strong></p><p>Група: <strong style="color:var(--rose-light)">ФЕМП 4-14</strong></p></div>
+    </div>
+    <div class="footer-copy">© 2025 Bloom & Gift — Савчук Божена, ФЕМП 4-14 | Білет №10</div>
+  </footer>
+</div>
+
+<!-- ══ СТОРІНКА 6: КОНТАКТИ ══ -->
+<div class="page" id="contact">
+  <section class="pg-hero"><h1>Контакти</h1><p>Зв'яжіться з нами — ми завжди раді допомогти</p></section>
+  <section class="contact-sec">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Як нас знайти</h2>
+          <div class="info-row"><span class="info-ico">📍</span><div><strong>Адреса</strong><p>вул. Квіткова, 12, Київ</p></div></div>
+          <div class="info-row"><span class="info-ico">📞</span><div><strong>Телефон</strong><p>+38 (067) 123-45-67</p></div></div>
+          <div class="info-row"><span class="info-ico">✉️</span><div><strong>Email</strong><p>hello@bloomgift.ua</p></div></div>
+          <div class="info-row"><span class="info-ico">📱</span><div><strong>Instagram</strong><p>@bloomgift.ua</p></div></div>
+          <div class="info-row"><span class="info-ico">🕐</span><div><strong>Графік роботи</strong><p>Пн–Нд: 9:00 – 21:00</p></div></div>
+        </div>
+        <div class="form-wrap">
+          <h2>Написати нам</h2>
+          <div class="fg"><label>Ваше ім'я</label><input type="text" id="cName" placeholder="Введіть ім'я"/></div>
+          <div class="fg"><label>Телефон або Email</label><input type="text" id="cContact" placeholder="+38 або email@..."/></div>
+          <div class="fg"><label>Тема</label>
+            <select id="cTopic"><option value="">Оберіть тему...</option><option>Замовлення букету</option><option>Індивідуальний дизайн</option><option>Корпоративне замовлення</option><option>Питання по доставці</option><option>Інше</option></select>
+          </div>
+          <div class="fg"><label>Повідомлення</label><textarea id="cMsg" rows="4" placeholder="Розкажіть про ваше замовлення..."></textarea></div>
+          <button class="btn btn-rose btn-full" onclick="sendForm()">Надіслати повідомлення</button>
+          <div id="formOk" class="form-ok hidden">✅ Дякуємо! Ми зв'яжемося з вами найближчим часом 🌸</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="f-brand"><span class="logo-f">🌸 Bloom & Gift</span><p>Найкращі квіти та подарунки.</p></div>
+      <div class="f-col"><h4>Навігація</h4><a onclick="goTo('home')">Головна</a><a onclick="goTo('catalog')">Каталог</a><a onclick="goTo('delivery')">Доставка</a><a onclick="goTo('about')">Про нас</a><a onclick="goTo('contact')">Контакти</a></div>
+      <div class="f-col"><h4>Контакти</h4><p>📞 +38 (067) 123-45-67</p><p>✉️ hello@bloomgift.ua</p></div>
+      <div class="f-col"><h4>Автор</h4><p>Виконавець: <strong style="color:var(--rose-light)">Савчук Божена</strong></p><p>Група: <strong style="color:var(--rose-light)">ФЕМП 4-14</strong></p></div>
+    </div>
+    <div class="footer-copy">© 2025 Bloom & Gift — Савчук Божена, ФЕМП 4-14 | Білет №10</div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ══ ТОВАРИ ══
+const products = [
+  {id:1,  name:"Букет «Ніжність»",    cat:"Букети",    price:850,  e:"🌸", desc:"Ніжні рожеві піони з евкаліптом", img:"https://images.pexels.com/photos/28460750/pexels-photo-28460750.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:2,  name:"Букет «Полум'я»",     cat:"Букети",    price:1100, e:"🌹", desc:"Червоні троянди — класика романтики", img:"https://images.pexels.com/photos/37038192/pexels-photo-37038192.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:3,  name:"Букет «Весна»",       cat:"Букети",    price:750,  e:"🌷", desc:"Тюльпани різних відтінків", img:"https://images.pexels.com/photos/35563991/pexels-photo-35563991.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:4,  name:"Букет «Сонячний»",    cat:"Букети",    price:680,  e:"🌻", desc:"Яскраві соняшники та польові квіти", img:"https://images.pexels.com/photos/32300948/pexels-photo-32300948.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:5,  name:"Букет «Лаванда»",     cat:"Букети",    price:920,  e:"💜", desc:"Лаванда, вереск та синій льон", img:"https://images.pexels.com/photos/17886874/pexels-photo-17886874.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:6,  name:"Букет «Містик»",      cat:"Букети",    price:1300, e:"🌺", desc:"Екзотичні орхідеї у темній упаковці", img:"https://images.pexels.com/photos/36268210/pexels-photo-36268210.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:7,  name:"Набір «Солодощі»",    cat:"Подарунки", price:560,  e:"🍫", desc:"Шоколад + маленький букет + листівка", img:"https://images.pexels.com/photos/30632274/pexels-photo-30632274.png?auto=format&fit=crop&w=400&q=80"},
+  {id:8,  name:"Набір «Люкс»",        cat:"Подарунки", price:1850, e:"🎁", desc:"Великий букет + вино + цукерки", img:"https://images.pexels.com/photos/31096133/pexels-photo-31096133.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:9,  name:"Кашпо з квітами",     cat:"Подарунки", price:720,  e:"🪴", desc:"Живі квіти у декоративному горщику", img:"https://images.pexels.com/photos/26597816/pexels-photo-26597816.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:10, name:"Набір «Арома»",       cat:"Подарунки", price:490,  e:"🕯️", desc:"Аромасвічка + мило + сухоцвіти", img:"https://images.pexels.com/photos/15460945/pexels-photo-15460945.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:11, name:"Букет «Білосніжний»", cat:"Букети",    price:990,  e:"🤍", desc:"Білі хризантеми та евкаліпт", img:"https://images.pexels.com/photos/34769699/pexels-photo-34769699.jpeg?auto=format&fit=crop&w=400&q=80"},
+  {id:12, name:"Набір «Романтика»",   cat:"Подарунки", price:1200, e:"💝", desc:"Троянди + листівка + арома-свічка", img:"https://images.pexels.com/photos/16812529/pexels-photo-16812529.jpeg?auto=format&fit=crop&w=400&q=80"},
+];
+
+// ══ КОШИК ══
+var cart = [];
+
+function addToCart(id) {
+  var p = products.find(function(x){ return x.id === id; });
+  if (!p) return;
+  var ex = cart.find(function(x){ return x.id === id; });
+  if (ex) { ex.qty++; } else { cart.push(Object.assign({}, p, {qty:1})); }
+  refreshCart();
+  showToast('«' + p.name + '» додано до кошика 🌸');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function(x){ return x.id !== id; });
+  refreshCart();
+}
+
+function changeQty(id, d) {
+  var item = cart.find(function(x){ return x.id === id; });
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) removeFromCart(id); else refreshCart();
+}
+
+function getTotal()      { return cart.reduce(function(s,i){ return s + i.price*i.qty; }, 0); }
+function getTotalItems() { return cart.reduce(function(s,i){ return s + i.qty; }, 0); }
+
+function refreshCart() {
+  var n = getTotalItems(), t = getTotal();
+  // badge у хедері
+  var badge = document.getElementById('badge');
+  if (badge) badge.textContent = n;
+  // підсумок на сторінці каталогу
+  var sc = document.getElementById('sumCount'), st = document.getElementById('sumTotal');
+  if (sc) sc.textContent = n;
+  if (st) st.textContent = t.toLocaleString('uk-UA') + ' грн';
+  var sc2 = document.getElementById('sumCount2'), st2 = document.getElementById('sumTotal2');
+  if (sc2) sc2.textContent = n;
+  if (st2) st2.textContent = t.toLocaleString('uk-UA') + ' грн';
+  // модальне вікно
+  var cc = document.getElementById('cartCount'), ct = document.getElementById('cartTotal');
+  if (cc) cc.textContent = n;
+  if (ct) ct.textContent = t.toLocaleString('uk-UA') + ' грн';
+  var body = document.getElementById('cartBody');
+  if (!body) return;
+  if (cart.length === 0) {
+    body.innerHTML = '<p class="cart-empty">Кошик порожній 🌿</p>';
+  } else {
+    body.innerHTML = cart.map(function(i){
+      return '<div class="cart-item">' +
+        '<span class="ci-e">' + i.e + '</span>' +
+        '<div class="ci-i"><strong>' + i.name + '</strong><span>' + i.price + ' грн × ' + i.qty + ' = ' + (i.price*i.qty).toLocaleString('uk-UA') + ' грн</span></div>' +
+        '<div class="ci-ctrl"><button onclick="changeQty(' + i.id + ',-1)">−</button><span>' + i.qty + '</span><button onclick="changeQty(' + i.id + ',+1)">+</button></div>' +
+        '<button class="ci-rm" onclick="removeFromCart(' + i.id + ')">✕</button>' +
+      '</div>';
+    }).join('');
+  }
+}
+
+function openCart()  {
+  document.getElementById('cartModal').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  refreshCart();
+}
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+function checkout() {
+  if (!cart.length) { alert('Кошик порожній! Оберіть товари 🌷'); return; }
+  alert('✅ Дякуємо за замовлення!\n\nТоварів: ' + getTotalItems() + '\nСума: ' + getTotal().toLocaleString('uk-UA') + ' грн\n\nМенеджер зв\'яжеться з вами найближчим часом 🌸');
+  cart = []; refreshCart(); closeCart();
+}
+
+// ══ НАВІГАЦІЯ ══
+var navLabels = {home:'Головна', catalog:'Каталог', gifts:'Подарунки', delivery:'Доставка', about:'Про нас', faq:'FAQ', contact:'Контакти'};
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  var page = document.getElementById(id);
+  if (page) page.classList.add('active');
+  var label = navLabels[id] || '';
+  document.querySelectorAll('.nav-btn').forEach(function(b){ if (b.textContent.trim() === label) b.classList.add('active'); });
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (id === 'catalog') renderCatalog();
+  if (id === 'gifts') renderGiftCats();
+}
+
+// ══ КАТАЛОГ ══
+var curFilter = 'all';
+function filter(cat, btn) {
+  curFilter = cat;
+  document.querySelectorAll('.f-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderCatalog();
+}
+function buildCard(p) {
+  return '<div class="p-card">' +
+    '<img src="' + p.img + '" alt="' + p.name + '" style="width:100%;border-radius:12px;margin-bottom:10px">' +
+    '<div class="p-card-badge">' + p.cat + '</div>' +
+    '<h3 class="p-card-name">' + p.name + '</h3>' +
+    '<p class="p-card-desc">' + p.desc + '</p>' +
+    '<div class="p-card-foot">' +
+      '<span class="p-card-price">' + p.price + ' грн</span>' +
+      '<button class="btn-add" onclick="addToCart(' + p.id + ')">+ Обрати</button>' +
+    '</div></div>';
+}
+function renderCatalog() {
+  var g = document.getElementById('catalogGrid');
+  if (!g) return;
+  var list = curFilter === 'all' ? products : products.filter(function(p){ return p.cat === curFilter; });
+  g.innerHTML = list.map(buildCard).join('');
+  refreshCart();
+}
+
+// ══ КАТАЛОГ ПОДАРУНКІВ ══
+var giftCategories = [
+  {
+    id: 'sweet', icon: '🍫', name: 'Солодкі подарунки', desc: 'Шоколад, цукерки та смачні сюрпризи',
+    from: 390, count: 5,
+    items: [
+      {id:101, name:'Набір «Солодощі»',     e:'🍫', price:560,  desc:'Шоколад Lindt + маленький букет + листівка', img:"https://images.pexels.com/photos/25384566/pexels-photo-25384566.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:102, name:'Кошик «Цукерковий»',   e:'🧁', price:890,  desc:'Цукерки, мармелад, шоколадне фондю', img:"https://images.pexels.com/photos/34416838/pexels-photo-34416838.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:103, name:'Набір «Макарони»',      e:'🎀', price:480,  desc:'Французькі макарони у подарунковій коробці', img:"https://images.pexels.com/photos/36984158/pexels-photo-36984158.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:104, name:'Шоколадний бокс',       e:'🍬', price:390,  desc:'Бельгійський шоколад 12 видів', img:"https://images.pexels.com/photos/18060145/pexels-photo-18060145.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:105, name:'Набір «Торт та квіти»', e:'🎂', price:1350, desc:'Авторський торт + букет від флориста', img:"https://images.pexels.com/photos/32090981/pexels-photo-32090981.jpeg?auto=format&fit=crop&w=400&q=80"},
+    ]
+  },
+  {
+    id: 'aroma', icon: '🕯️', name: 'Арома та релакс', desc: 'Свічки, мило, ефірні олії та спа-набори',
+    from: 390, count: 5,
+    items: [
+      {id:201, name:'Набір «Арома»',         e:'🕯️', price:490,  desc:'Аромасвічка + мило ручної роботи + сухоцвіти', img:"https://images.pexels.com/photos/27592689/pexels-photo-27592689.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:202, name:'Спа-набір «Відпочинок»',e:'🛁', price:850,  desc:'Бомба для ванни, сіль, олія, свічка', img:"https://images.pexels.com/photos/27592689/pexels-photo-27592689.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:203, name:'Набір «Лаванда»',       e:'💜', price:620,  desc:'Лавандова свічка + саше + крем для рук', img:"https://images.pexels.com/photos/28702863/pexels-photo-28702863.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:204, name:'Дифузор «Ранок»',       e:'🌿', price:560,  desc:'Ароматичний дифузор із паличками, 100 мл', img:"https://images.pexels.com/photos/7803340/pexels-photo-7803340.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:205, name:'Набір «Детокс»',        e:'🍃', price:730,  desc:'Зелений чай + маска для обличчя + свічка', img:"https://images.pexels.com/photos/29632081/pexels-photo-29632081.jpeg?auto=format&fit=crop&w=400&q=80"},
+    ]
+  },
+  {
+    id: 'luxury', icon: '💎', name: 'Преміум подарунки', desc: 'Розкішні набори для особливих людей',
+    from: 1200, count: 4,
+    items: [
+      {id:301, name:'Набір «Люкс»',          e:'🎁', price:1850, desc:'Великий букет + вино + цукерки Ferrero', img:"https://images.pexels.com/photos/13831901/pexels-photo-13831901.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:302, name:'Набір «Шампанське»',    e:'🥂', price:2200, desc:'Prosecco + полуниця + троянди + шоколад', img:"https://images.pexels.com/photos/21615422/pexels-photo-21615422.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:303, name:'Набір «VIP»',           e:'👑', price:3500, desc:'Преміум букет + парфум + шоколад Godiva + вино', img:"https://images.pexels.com/photos/17266446/pexels-photo-17266446.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:304, name:'Набір «Романтика»',     e:'💝', price:1200, desc:'Троянди + аромасвічка + листівка + шоколад', img:"https://images.pexels.com/photos/14275710/pexels-photo-14275710.jpeg?auto=format&fit=crop&w=400&q=80"},
+    ]
+  },
+  {
+    id: 'plants', icon: '🪴', name: 'Рослини у горщиках', desc: 'Живі рослини — подарунок, що живе роками',
+    from: 380, count: 5,
+    items: [
+      {id:401, name:'Кашпо з квітами',       e:'🪴', price:720,  desc:'Живі квіти у декоративному горщику', img:"https://images.pexels.com/photos/4270986/pexels-photo-4270986.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:402, name:'Орхідея «Фаленопсис»',  e:'🌸', price:890,  desc:'Біла орхідея у керамічному горщику', img:"https://images.pexels.com/photos/35531493/pexels-photo-35531493.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:403, name:'Суккуленти-набір',      e:'🌵', price:380,  desc:'3 суккуленти у кашпо з декоративним камінням', img:"https://images.pexels.com/photos/20389572/pexels-photo-20389572.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:404, name:'Фікус «Ліра»',          e:'🌿', price:1100, desc:'Стильна рослина для дому або офісу', img:"https://images.pexels.com/photos/12516295/pexels-photo-12516295.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:405, name:'Мохова композиція',     e:'🍀', price:650,  desc:'Стабілізований мох у рамці, живий вигляд', img:"https://images.pexels.com/photos/35400899/pexels-photo-35400899.jpeg?auto=format&fit=crop&w=400&q=80"},
+    ]
+  },
+  {
+    id: 'kids', icon: '🧸', name: 'Дітям', desc: 'Милі подарунки для найменших',
+    from: 320, count: 4,
+    items: [
+      {id:501, name:'Набір «Малюк»',         e:'🧸', price:560,  desc:'М\'яка іграшка + букет з кульками + листівка', img:"https://images.pexels.com/photos/35636629/pexels-photo-35636629.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:502, name:'Букет з кульками',      e:'🎈', price:420,  desc:'Яскравий букет + 5 кульок з гелієм', img:"https://images.pexels.com/photos/14566989/pexels-photo-14566989.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:503, name:'Набір «Принцеса»',      e:'👸', price:780,  desc:'Квіти + тіара + мило-троянди + солодощі', img:"https://images.pexels.com/photos/1845637/pexels-photo-1845637.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:504, name:'Дитяча корзинка',       e:'🌈', price:320,  desc:'Цукерки + іграшка + маленький букет', img:"https://images.pexels.com/photos/20285473/pexels-photo-20285473.jpeg?auto=format&fit=crop&w=400&q=80"},
+    ]
+  },
+  {
+    id: 'corporate', icon: '💼', name: 'Корпоративні', desc: 'Подарунки для колег та партнерів',
+    from: 500, count: 4,
+    items: [
+      {id:601, name:'Набір «Офіс»',          e:'☕', price:650,  desc:'Чай + кава + цукерки + листівка з побажанням', img:"https://images.pexels.com/photos/17571839/pexels-photo-17571839.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:602, name:'Набір «Партнер»',       e:'💼', price:1400, desc:'Преміум чай + шоколад + рамка + букет', img:"https://images.pexels.com/photos/14275699/pexels-photo-14275699.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:603, name:'Корпоративний бокс',    e:'📦', price:500,  desc:'Брендований набір: 5–10 позицій на вибір', img:"https://images.pexels.com/photos/36391124/pexels-photo-36391124.jpeg?auto=format&fit=crop&w=400&q=80"},
+      {id:604, name:'Набір «Подяка»',        e:'🌺', price:850,  desc:'Букет + сувенір + відкритка від команди', img:"https://images.pexels.com/photos/33591601/pexels-photo-33591601.jpeg?auto=format&fit=crop&w=400&q=80"},
+    ]
+  },
+];
+
+function renderGiftCats() {
+  var grid = document.getElementById('giftCatsGrid');
+  if (!grid) return;
+  grid.innerHTML = giftCategories.map(function(cat){
+    return '<div class="gift-cat-card" onclick="openGiftCat(\'' + cat.id + '\')">' +
+      '<div class="gift-cat-top">' +
+        '<span class="gift-cat-icon">' + cat.icon + '</span>' +
+        '<h3>' + cat.name + '</h3>' +
+        '<p>' + cat.desc + '</p>' +
+      '</div>' +
+      '<div class="gift-cat-bottom">' +
+        '<span>від ' + cat.from + ' грн</span>' +
+        '<em>' + cat.count + ' товарів</em>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  document.getElementById('giftCatsView').style.display = 'block';
+  document.getElementById('giftDetailView').classList.remove('active');
+}
+
+function openGiftCat(id) {
+  var cat = giftCategories.find(function(c){ return c.id === id; });
+  if (!cat) return;
+  document.getElementById('giftCatsView').style.display = 'none';
+  var detail = document.getElementById('giftDetailView');
+  detail.classList.add('active');
+  document.getElementById('giftDetailTitle').textContent = cat.icon + ' ' + cat.name;
+  document.getElementById('giftDetailDesc').textContent = cat.desc;
+  var grid = document.getElementById('giftDetailGrid');
+  grid.innerHTML = cat.items.map(function(p){
+    return '<div class="p-card">' +
+      '<img src="' + p.img + '" alt="' + p.name + '" style="width:100%;border-radius:12px;margin-bottom:10px">' +
+      '<div class="p-card-badge">Подарунки</div>' +
+      '<h3 class="p-card-name">' + p.name + '</h3>' +
+      '<p class="p-card-desc">' + p.desc + '</p>' +
+      '<div class="p-card-foot">' +
+        '<span class="p-card-price">' + p.price + ' грн</span>' +
+        '<button class="btn-add" onclick="addToCartGift(' + JSON.stringify(p).replace(/"/g,'&quot;') + ')">+ Обрати</button>' +
+      '</div></div>';
+  }).join('');
+  window.scrollTo({top:0, behavior:'smooth'});
+  refreshCart();
+}
+
+function addToCartGift(p) {
+  var ex = cart.find(function(x){ return x.id === p.id; });
+  if (ex) { ex.qty++; } else { cart.push(Object.assign({}, p, {cat:'Подарунки', qty:1})); }
+  refreshCart();
+  showToast('«' + p.name + '» додано до кошика 🎁');
+}
+
+function backToGiftCats() {
+  document.getElementById('giftDetailView').classList.remove('active');
+  document.getElementById('giftCatsView').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+
+// ══ FAQ ══
+function toggleFaq(btn) {
+  var item = btn.parentElement;
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+
+// ══ ФОРМА ══
+function sendForm() {
+  var n = document.getElementById('cName').value.trim();
+  var c = document.getElementById('cContact').value.trim();
+  var m = document.getElementById('cMsg').value.trim();
+  if (!n || !c || !m) { alert('Будь ласка, заповніть усі поля 🌷'); return; }
+  document.getElementById('formOk').classList.remove('hidden');
+  document.getElementById('cName').value = '';
+  document.getElementById('cContact').value = '';
+  document.getElementById('cMsg').value = '';
+}
+
+// ══ ІНІЦІАЛІЗАЦІЯ ══
+var pg = document.getElementById('popularGrid');
+if (pg) pg.innerHTML = products.slice(0,4).map(buildCard).join('');
+refreshCart();
+</script>
+</body>
+</html>
